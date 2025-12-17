@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e63946">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dart Score</title>
+<style>
+body {
+    font-family: sans-serif;
+    text-align: center;
+    background: #111;
+    color: white;
+}
+input, button {
+    font-size: 20px;
+    margin: 8px;
+    padding: 10px;
+    width: 80%;
+}
+button {
+    background: #e63946;
+    color: white;
+    border: none;
+    border-radius: 10px;
+}
+#scoreBox {
+    margin-top: 20px;
+    font-size: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🎯 Dart Score</h2>
+
+<input
+  type="number"
+  inputmode="numeric"
+  pattern="[0-9]*"
+  min="0"
+  step="1"
+  id="number"
+  placeholder="عدد پرتاب"
+/>
+
+
+<button onclick="multiply(1)">×1</button>
+<button onclick="multiply(2)">×2</button>
+<button onclick="multiply(3)">×3</button>
+
+<button onclick="addThrow()">اضافه کن</button>
+<button onclick="sumAll()">جمع کل</button>
+
+<div id="scoreBox"></div>
+
+<script>
+let throws = [];
+let current = 0;
+
+function multiply(m) {
+    const num = Number(document.getElementById("number").value);
+    if (!num) return alert("عدد وارد کن");
+    current = num * m;
+    document.getElementById("scoreBox").innerText =
+        "امتیاز این پرتاب: " + current;
+}
+
+function addThrow() {
+    if (current === 0) return alert("اول ضرب کن");
+    if (throws.length >= 3) return alert("۳ پرتاب پر شده");
+
+    throws.push(current);
+    current = 0;
+    document.getElementById("number").value = "";
+    document.getElementById("scoreBox").innerText =
+        "پرتاب‌ها: " + throws.join(" , ");
+}
+
+function sumAll() {
+    if (throws.length !== 3) return alert("۳ پرتاب کامل نیست");
+    const total = throws.reduce((a, b) => a + b, 0);
+    document.getElementById("scoreBox").innerText =
+        "🎯 جمع کل: " + total;
+    throws = [];
+}
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+</body>
+</html>
